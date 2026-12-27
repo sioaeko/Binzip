@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="title" data-primary="#28B04B" data-secondary="#A5E5B4" data-dark-primary="#30D158" data-dark-secondary="#9DE9B1">
+  <title id="title">Extract archive</title>
+  <path fill="#A5E5B4" d="M5 12 H8 V14.5 H16 V12 H19 Q20 12 20.5 13 L22 17 H2 L3.5 13 Q4 12 5 12 Z"/>
+  <path fill="#28B04B" d="M2 16 H7.5 Q8 16 8.5 17 L9 18 H15 L15.5 17 Q16 16 16.5 16 H22 V19.5 Q22 22 19.5 22 H4.5 Q2 22 2 19.5 Z M12 2 Q12.5 2 13 2.5 L18 7.5 Q18.5 8.5 17.5 8.5 H14 V13 Q14 14 13 14 H11 Q10 14 10 13 V8.5 H6.5 Q5.5 8.5 6 7.5 L11 2.5 Q11.5 2 12 2 Z"/>
+</svg>

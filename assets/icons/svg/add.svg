@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="title" data-primary="#1FA2B8" data-secondary="#A5E1EA" data-dark-primary="#40C8E0" data-dark-secondary="#A1E7F2">
+  <title id="title">Add files</title>
+  <rect fill="#A5E1EA" x="7" y="2" width="15" height="15" rx="3"/>
+  <rect fill="#1FA2B8" x="2" y="7" width="15" height="15" rx="3"/>
+  <path fill="#FFFFFF" d="M8.5 10 H10.5 V13.5 H14 V15.5 H10.5 V19 H8.5 V15.5 H5 V13.5 H8.5 Z"/>
+</svg>

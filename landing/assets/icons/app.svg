@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Binzip application</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3366FA"/><stop offset="1" stop-color="#7342ED"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF1FA"/></linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFCFF"/><stop offset="1" stop-color="#DDE2F0"/></linearGradient>
+  </defs>
+  <style>.compact { display: none; } @media (max-width: 24px) { .detail { display: none; } .compact { display: inline; } }</style>
+  <rect x="16" y="16" width="224" height="224" rx="50" fill="url(#tile)"/>
+  <rect x="59" y="99" width="138" height="103" rx="14" fill="#292658" fill-opacity=".18"/>
+  <rect x="59" y="93" width="138" height="103" rx="14" fill="url(#body)"/>
+  <rect x="59" y="98" width="138" height="10" fill="#C6CCDF"/>
+  <rect x="50" y="68" width="156" height="36" rx="10" fill="url(#lid)"/>
+  <rect x="60" y="68" width="136" height="2" rx="1" fill="#FFFFFF"/>
+  <rect x="120" y="76" width="16" height="114" rx="4" fill="#FF9E1A"/>
+  <g class="detail" fill="#DB6B00">
+    <rect x="116" y="83" width="12" height="5" rx="1.5"/>
+    <rect x="128" y="92" width="12" height="5" rx="1.5"/>
+    <rect x="116" y="101" width="12" height="5" rx="1.5"/>
+    <rect x="128" y="110" width="12" height="5" rx="1.5"/>
+    <rect x="116" y="119" width="12" height="5" rx="1.5"/>
+    <rect x="128" y="128" width="12" height="5" rx="1.5"/>
+    <rect x="116" y="137" width="12" height="5" rx="1.5"/>
+    <rect x="128" y="181" width="12" height="5" rx="1.5"/>
+  </g>
+  <g class="compact" fill="#DB6B00">
+    <rect x="114" y="86" width="14" height="10" rx="2"/>
+    <rect x="128" y="108" width="14" height="10" rx="2"/>
+    <rect x="114" y="130" width="14" height="10" rx="2"/>
+  </g>
+  <rect x="115" y="146" width="26" height="34" rx="7" fill="#21294D"/>
+  <circle cx="128" cy="169" r="4.5" fill="#FF9E1A"/>
+</svg>

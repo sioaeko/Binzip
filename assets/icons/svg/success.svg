@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="title" data-primary="#28B04B" data-secondary="#A5E5B4" data-dark-primary="#30D158" data-dark-secondary="#9DE9B1">
+  <title id="title">Operation completed</title>
+  <circle fill="#A5E5B4" cx="12" cy="12" r="10"/>
+  <path fill="#28B04B" d="M12 2 C17.5 2 22 6.5 22 12 C22 17.5 17.5 22 12 22 C7 22 3 18.5 2 14 C5 17 10 16.5 12 13 C14 9.5 14 5.5 12 2 Z"/>
+  <path fill="#FFFFFF" d="M6 12 L8 10 L10.5 12.5 L16 7 L18 9 L10.5 16.5 Z"/>
+</svg>

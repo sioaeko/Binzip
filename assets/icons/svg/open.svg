@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="title" data-primary="#FF9500" data-secondary="#FFD194" data-dark-primary="#FF9F0A" data-dark-secondary="#FFCC80">
+  <title id="title">Open archive</title>
+  <path fill="#FFD194" d="M4.5 4 H9 Q10 4 10.5 5 L12 6.5 H19.5 Q22 6.5 22 9 V17.5 Q22 20 19.5 20 H4.5 Q2 20 2 17.5 V6.5 Q2 4 4.5 4 Z"/>
+  <path fill="#FF9500" d="M4.5 9 H19.5 Q22 9 22 11.5 V18.5 Q22 21 19.5 21 H4.5 Q2 21 2 18.5 V11.5 Q2 9 4.5 9 Z"/>
+</svg>

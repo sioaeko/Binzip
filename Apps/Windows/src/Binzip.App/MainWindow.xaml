@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Binzip.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:Binzip.App.Controls"
+    xmlns:vm="using:Binzip.App.ViewModels">
+
+    <Grid x:Name="Root" AllowDrop="True" DragOver="OnDragOver" DragLeave="OnDragLeave" Drop="OnDrop">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.KeyboardAccelerators>
+            <KeyboardAccelerator Key="O" Modifiers="Control" Invoked="OnOpenAccelerator" />
+            <KeyboardAccelerator Key="N" Modifiers="Control" Invoked="OnNewAccelerator" />
+            <KeyboardAccelerator Key="N" Modifiers="Control,Shift" Invoked="OnNewWindowAccelerator" />
+            <KeyboardAccelerator Key="E" Modifiers="Control" Invoked="OnExtractAccelerator" />
+            <KeyboardAccelerator Key="E" Modifiers="Control,Shift" Invoked="OnExtractSmartAccelerator" />
+            <KeyboardAccelerator Key="T" Modifiers="Control" Invoked="OnTestAccelerator" />
+            <KeyboardAccelerator Key="I" Modifiers="Control" Invoked="OnInfoAccelerator" />
+            <KeyboardAccelerator Key="W" Modifiers="Control" Invoked="OnCloseAccelerator" />
+            <KeyboardAccelerator Key="F" Modifiers="Control" Invoked="OnFindAccelerator" />
+            <KeyboardAccelerator Key="F5" Invoked="OnRefreshAccelerator" />
+            <KeyboardAccelerator Key="Up" Modifiers="Menu" Invoked="OnUpAccelerator" />
+        </Grid.KeyboardAccelerators>
+
+        <!-- Title bar -->
+        <Grid x:Name="AppTitleBar" Height="40" Padding="14,0,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <Image Source="Assets/Icons/app-32.png" Width="16" Height="16" />
+                <TextBlock x:Name="TitleText" Text="Binzip" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Toolbar -->
+        <Grid Grid.Row="1" Padding="8,0,12,8" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="2">
+                <c:ToolbarButton x:Name="OpenButton" Kind="Open" Click="OnOpenClick" />
+                <c:ToolbarButton x:Name="ExtractButton" Kind="Extract" Click="OnExtractClick" />
+                <c:ToolbarButton x:Name="NewButton" Kind="NewArchive" Click="OnNewClick" />
+                <Rectangle Width="1" Height="36" Margin="6,0" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" VerticalAlignment="Center" />
+                <c:ToolbarButton x:Name="AddButton" Kind="Add" Click="OnAddClick" />
+                <c:ToolbarButton x:Name="DeleteButton" Kind="Delete" Click="OnDeleteClick" />
+                <c:ToolbarButton x:Name="TestButton" Kind="Test" Click="OnTestClick" />
+                <c:ToolbarButton x:Name="ViewButton" Kind="View" Click="OnViewClick" />
+                <Rectangle Width="1" Height="36" Margin="6,0" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" VerticalAlignment="Center" />
+                <c:ToolbarButton x:Name="CodePageButton" Kind="CodePage" Click="OnCodePageClick" />
+                <c:ToolbarButton x:Name="InfoButton" Kind="Info" Click="OnInfoClick" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <TextBox x:Name="SearchBox" Width="220" Visibility="Collapsed" TextChanged="OnSearchChanged" KeyDown="OnSearchKeyDown" />
+                <Button x:Name="MoreButton" Width="40" Height="34" Padding="0" Background="Transparent" BorderThickness="0">
+                    <FontIcon Glyph="&#xE712;" FontSize="16" />
+                    <Button.Flyout>
+                        <MenuFlyout x:Name="MoreMenu" Placement="BottomEdgeAlignedRight" />
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Content -->
+        <Border x:Name="ContentCard" Grid.Row="2" Background="{ThemeResource LayerFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="0,1,0,1">
+            <Grid>
+                <!-- Start page -->
+                <ScrollViewer x:Name="StartPage" HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="26" Padding="24,40">
+                        <StackPanel Orientation="Horizontal" Spacing="22" HorizontalAlignment="Center">
+                            <c:StartTile x:Name="ExtractTile" Kind="Extract" TintColor="{ThemeResource IconGreenColor}" Click="OnExtractTileClick" />
+                            <c:StartTile x:Name="NewTile" Kind="NewArchive" TintColor="{ThemeResource IconBlueColor}" Click="OnNewClick" />
+                            <c:StartTile x:Name="OpenTile" Kind="Open" TintColor="{ThemeResource IconOrangeColor}" Click="OnOpenClick" />
+                        </StackPanel>
+                        <TextBlock x:Name="DragHint" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <StackPanel x:Name="RecentPanel" Width="580" Spacing="6">
+                            <Grid>
+                                <TextBlock x:Name="RecentHeader" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <HyperlinkButton x:Name="ClearRecentButton" HorizontalAlignment="Right" Padding="4,2" FontSize="12" Click="OnClearRecent" />
+                            </Grid>
+                            <ItemsControl x:Name="RecentList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:RecentItem">
+                                        <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="8,6" Background="Transparent" BorderThickness="0"
+                                                Click="OnRecentClick" Tag="{x:Bind Path}" ToolTipService.ToolTip="{x:Bind Path}">
+                                            <Grid ColumnSpacing="10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Image Source="{x:Bind Icon}" Width="20" Height="20" />
+                                                <TextBlock Grid.Column="1" Text="{x:Bind Name}" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="2" Text="{x:Bind Folder}" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Archive browser -->
+                <Grid x:Name="Browser" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition x:Name="SidebarColumn" Width="240" MinWidth="160" MaxWidth="480" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <TreeView x:Name="FolderTree" Padding="0,6,0,6" SelectionMode="Single" CanDragItems="False" CanReorderItems="False"
+                              ItemInvoked="OnTreeItemInvoked" Expanding="OnTreeExpanding">
+                        <TreeView.ItemTemplate>
+                            <DataTemplate>
+                                <TreeViewItem AutomationProperties.Name="{Binding Content.Name}" IsExpanded="{Binding IsExpanded, Mode=TwoWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Image Source="{Binding Content.Icon}" Width="16" Height="16" />
+                                        <TextBlock Text="{Binding Content.Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </TreeViewItem>
+                            </DataTemplate>
+                        </TreeView.ItemTemplate>
+                    </TreeView>
+
+                    <!-- splitter -->
+                    <c:Sizer x:Name="Splitter" Grid.Column="1" Canvas.ZIndex="2" />
+
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <!-- path bar -->
+                        <Grid Padding="6,6,8,4" ColumnSpacing="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="UpButton" Width="32" Height="30" Padding="0" Background="Transparent" BorderThickness="0" Click="OnUpClick">
+                                <FontIcon Glyph="&#xE74A;" FontSize="14" />
+                            </Button>
+                            <BreadcrumbBar x:Name="PathBar" Grid.Column="1" VerticalAlignment="Center" ItemClicked="OnBreadcrumbClicked" />
+                        </Grid>
+
+                        <!-- column headers -->
+                        <ScrollViewer x:Name="HeaderScroller" Grid.Row="1" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+                            <c:ColumnHeader x:Name="Header" Padding="12,0,0,0" />
+                        </ScrollViewer>
+
+                        <ScrollViewer x:Name="ListScroller" Grid.Row="2" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled"
+                                      ViewChanged="OnListHorizontalScroll">
+                            <ListView x:Name="FileList" SelectionMode="Extended" IsItemClickEnabled="False" Padding="4,0,4,8"
+                                      CanDragItems="True" DragItemsStarting="OnDragItemsStarting" DragItemsCompleted="OnDragItemsCompleted"
+                                      SelectionChanged="OnSelectionChanged" DoubleTapped="OnListDoubleTapped" RightTapped="OnListRightTapped" KeyDown="OnListKeyDown"
+                                      ItemContainerStyle="{StaticResource FileRowContainerStyle}">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:RowItem">
+                                        <Grid Height="30" ToolTipService.ToolTip="{x:Bind ToolTip}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="{x:Bind Layout.NameWidth, Mode=OneWay}" />
+                                                <ColumnDefinition Width="{x:Bind Layout.SizeWidth, Mode=OneWay}" />
+                                                <ColumnDefinition Width="{x:Bind Layout.PackedWidth, Mode=OneWay}" />
+                                                <ColumnDefinition Width="{x:Bind Layout.TypeWidth, Mode=OneWay}" />
+                                                <ColumnDefinition Width="{x:Bind Layout.ModifiedWidth, Mode=OneWay}" />
+                                                <ColumnDefinition Width="{x:Bind Layout.MethodWidth, Mode=OneWay}" />
+                                                <ColumnDefinition Width="{x:Bind Layout.CrcWidth, Mode=OneWay}" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Orientation="Horizontal" Spacing="8" Padding="0,0,8,0">
+                                                <Image Source="{x:Bind Icon}" Width="16" Height="16" />
+                                                <TextBlock Text="{x:Bind Name}" Opacity="{x:Bind NameOpacity}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                                <FontIcon Glyph="&#xE72E;" FontSize="10" Foreground="{ThemeResource IconOrangeBrush}" Visibility="{x:Bind LockVisibility}" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{x:Bind SizeText}" Style="{StaticResource FileCellNumberStyle}" />
+                                            <TextBlock Grid.Column="2" Text="{x:Bind PackedText}" Style="{StaticResource FileCellNumberStyle}" />
+                                            <TextBlock Grid.Column="3" Text="{x:Bind TypeText}" Style="{StaticResource FileCellStyle}" />
+                                            <TextBlock Grid.Column="4" Text="{x:Bind ModifiedText}" Style="{StaticResource FileCellStyle}" />
+                                            <TextBlock Grid.Column="5" Text="{x:Bind MethodText}" Style="{StaticResource FileCellStyle}" />
+                                            <TextBlock Grid.Column="6" Text="{x:Bind CrcText}" Style="{StaticResource FileCellMonoStyle}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </ScrollViewer>
+                        <TextBlock x:Name="EmptyText" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorTertiaryBrush}" Visibility="Collapsed" />
+                    </Grid>
+                </Grid>
+
+                <!-- Loading -->
+                <Border x:Name="LoadingOverlay" Visibility="Collapsed" Background="{ThemeResource SmokeBrush}">
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,22" CornerRadius="12"
+                            Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" BorderThickness="1">
+                        <StackPanel Spacing="12">
+                            <ProgressRing IsActive="True" Width="32" Height="32" />
+                            <TextBlock x:Name="LoadingText" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </Border>
+
+                <!-- Drop target -->
+                <Grid x:Name="DropOverlay" Visibility="Collapsed" IsHitTestVisible="False" Margin="8">
+                    <Rectangle RadiusX="14" RadiusY="14" Stroke="{ThemeResource AccentFillColorDefaultBrush}" StrokeThickness="3" StrokeDashArray="3,2" Fill="{ThemeResource DropOverlayFillBrush}" />
+                    <TextBlock x:Name="DropText" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource SubtitleTextBlockStyle}" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Status bar -->
+        <Grid Grid.Row="3" Height="30" Padding="14,0,14,0" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="StatusText" Style="{StaticResource CaptionTextBlockStyle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <StackPanel x:Name="Badges" Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <StackPanel x:Name="EncryptedBadge" Orientation="Horizontal" Spacing="4" Visibility="Collapsed">
+                    <FontIcon Glyph="&#xE72E;" FontSize="11" Foreground="{ThemeResource IconOrangeBrush}" />
+                    <TextBlock x:Name="EncryptedText" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource IconOrangeBrush}" />
+                </StackPanel>
+                <TextBlock x:Name="SolidText" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
+                <TextBlock x:Name="VolumesText" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
+                <Border x:Name="FormatPill" CornerRadius="9" Padding="8,1" Background="{ThemeResource AccentFillColorSelectedTextBackgroundBrush}" Opacity="0.9" Visibility="Collapsed">
+                    <TextBlock x:Name="FormatText" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextOnAccentFillColorSelectedTextBrush}" />
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Sheet (progress) -->
+        <Grid x:Name="SheetLayer" Grid.RowSpan="4" Visibility="Collapsed" Background="{ThemeResource SmokeBrush}">
+            <Border x:Name="SheetCard" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="10" MaxWidth="560"
+                    Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" BorderThickness="1">
+                <c:ProgressPanel x:Name="Progress" />
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

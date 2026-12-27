@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="title" data-primary="#8E8E93" data-secondary="#CFCFD4" data-dark-primary="#98989D" data-dark-secondary="#D3D3D8">
+  <title id="title">Settings</title>
+  <path fill="#CFCFD4" d="M10 2 H14 Q14.5 2 14.5 2.5 L15 4.5 L17 5.5 L19 4.5 Q19.5 4.5 20 5 L22 8.5 Q22 9 21.5 9.5 L20 10.5 V13.5 L21.5 14.5 Q22 15 22 15.5 L20 19 Q19.5 19.5 19 19.5 L17 18.5 L15 19.5 L14.5 21.5 Q14.5 22 14 22 H10 Q9.5 22 9.5 21.5 L9 19.5 L7 18.5 L5 19.5 Q4.5 19.5 4 19 L2 15.5 Q2 15 2.5 14.5 L4 13.5 V10.5 L2.5 9.5 Q2 9 2 8.5 L4 5 Q4.5 4.5 5 4.5 L7 5.5 L9 4.5 L9.5 2.5 Q9.5 2 10 2 Z"/>
+  <circle fill="#8E8E93" cx="12" cy="12" r="7"/>
+  <circle fill="#FFFFFF" cx="12" cy="12" r="3"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="title" data-primary="#FF9500" data-secondary="#FFD194" data-dark-primary="#FF9F0A" data-dark-secondary="#FFCC80">
+  <title id="title">Warning or partial result</title>
+  <path fill="#FF9500" d="M10 3.5 Q12 .5 14 3.5 L21.5 17.5 Q23 21 19.5 21 H4.5 Q1 21 2.5 17.5 Z"/>
+  <path fill="#FFD194" d="M10 3.5 Q11 2 12 2 V21 H4.5 Q1 21 2.5 17.5 Z"/>
+  <rect fill="#FFFFFF" x="10.5" y="7" width="3" height="7" rx="1"/>
+  <circle fill="#FFFFFF" cx="12" cy="17.5" r="1.5"/>
+</svg>

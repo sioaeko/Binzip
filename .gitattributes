@@ -1,0 +1,14 @@
+* text=auto
+*.sh text eol=lf
+*.swift text eol=lf
+*.py text eol=lf
+*.strings text eol=lf
+*.ps1 text eol=crlf
+*.webp binary
+*.woff2 binary
+*.ico binary
+*.icns binary
+*.png binary
+*.zip binary
+Tests/BinzipEngineTests/Fixtures/** -text
+Tests/BinzipEngineTests/Fixtures/**/README.md text eol=lf

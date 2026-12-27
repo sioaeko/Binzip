@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Service
+MimeType=all/all;
+Actions=compressZip;compress7z;compress;
+X-KDE-Submenu=Binzip
+X-KDE-Submenu[ko]=빈집
+
+[Desktop Action compressZip]
+Name=Compress to ZIP
+Name[ko]=ZIP으로 압축
+Icon=package-x-generic
+Exec=binzip-gtk --compress-zip %F
+
+[Desktop Action compress7z]
+Name=Compress to 7Z
+Name[ko]=7Z로 압축
+Icon=package-x-generic
+Exec=binzip-gtk --compress-7z %F
+
+[Desktop Action compress]
+Name=New Archive…
+Name[ko]=새로 압축…
+Icon=package-x-generic
+Exec=binzip-gtk --compress %F

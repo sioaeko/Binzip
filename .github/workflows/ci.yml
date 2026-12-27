@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS (app + CLI)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift version
+        run: swift --version
+      - name: Install 7-Zip (interop tests)
+        run: command -v 7zz || brew install sevenzip
+      - name: Engine tests
+        run: swift test -c release
+      - name: Build Binzip.app and DMG
+        run: bash scripts/build-mac-app.sh --universal --dmg
+      - name: Verify Intel and Apple Silicon builds and native archive exchange
+        run: bash scripts/build-and-verify-mac.sh --verify-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Binzip-macos
+          path: |
+            dist/*.dmg
+            dist/*.dmg.sha256
+            dist/macos-interop.json
+            dist/macos-boundaries.json
+            dist/macos-zip-extraction.json
+
+  linux:
+    name: Linux (GTK 4 app + CLI)
+    runs-on: ubuntu-24.04
+    container: swift:6.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GTK 4
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y libgtk-4-dev pkg-config dpkg-dev 7zip
+      - name: Engine tests
+        run: swift test -c release
+      - name: Build .deb
+        run: bash scripts/build-linux-deb.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Binzip-linux
+          path: dist/*.deb
+
+  windows:
+    name: Windows (WinUI 3 app + CLI)
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Install 7-Zip (interop tests)
+        run: choco install 7zip -y --no-progress
+      - name: Check archive engine dependencies
+        run: python scripts/check-engine-independence.py
+      - name: Test, build and stage
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File scripts/stage-windows.ps1 -NativeCli
+      - name: Check native CLI archive exchange
+        shell: pwsh
+        run: |
+          $env:BINZIP_7Z = Join-Path $env:ProgramFiles '7-Zip\7z.exe'
+          python scripts/verify-macos-interop.py --binary dist/windows/cli/binzip.exe --output dist/windows-interop.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/verify-archive-boundaries.py --binary dist/windows/cli/binzip.exe --output dist/windows-boundaries.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/verify-zip-extraction.py --binary dist/windows/cli/binzip.exe --output dist/windows-zip-extraction.json
+      - name: Installer
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe" packaging/windows/binzip.iss
+      - name: Portable Windows archive
+        shell: pwsh
+        run: |
+          $version = (Get-Content -Raw VERSION).Trim()
+          $zip = "dist/Binzip-$version-windows-x64.zip"
+          [System.IO.Compression.ZipFile]::CreateFromDirectory("dist/windows", $zip)
+          & dist/windows/cli/binzip.exe t $zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Binzip-windows
+          path: |
+            dist/*.exe
+            dist/*.zip
+            dist/windows-interop.json
+            dist/windows-boundaries.json
+            dist/windows-zip-extraction.json
+
+  release:
+    name: GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, linux, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/Binzip-macos/*.dmg
+            artifacts/Binzip-macos/*.dmg.sha256
+            artifacts/Binzip-windows/*.exe
+            artifacts/Binzip-windows/*.zip
+            artifacts/Binzip-linux/*.deb

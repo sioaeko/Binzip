@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="title" data-primary="#5856D6" data-secondary="#BBB9EE" data-dark-primary="#7D7AFF" data-dark-secondary="#C7C5FF">
+  <title id="title">Preview selected file</title>
+  <path fill="#BBB9EE" d="M2 11.5 Q6 5.5 12 5.5 Q18 5.5 22 11.5 V12.5 Q18 18.5 12 18.5 Q6 18.5 2 12.5 Z"/>
+  <circle fill="#5856D6" cx="12" cy="12" r="4.5"/>
+  <circle fill="#FFFFFF" cx="12" cy="12" r="2"/>
+</svg>

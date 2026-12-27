@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="title" data-primary="#FF9500" data-secondary="#FFD194" data-dark-primary="#FF9F0A" data-dark-secondary="#FFCC80">
+  <title id="title">Encrypted archive</title>
+  <path fill="#FFD194" fill-rule="evenodd" d="M6 11 V8 Q6 2 12 2 Q18 2 18 8 V11 Z M9 11 H15 V8 Q15 5 12 5 Q9 5 9 8 Z"/>
+  <rect fill="#FF9500" x="4" y="10" width="16" height="12" rx="3"/>
+  <circle fill="#FFFFFF" cx="12" cy="15" r="2"/>
+  <rect fill="#FFFFFF" x="11" y="15" width="2" height="4" rx=".5"/>
+</svg>

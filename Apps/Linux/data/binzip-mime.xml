@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-alz">
+    <comment>ALZip archive</comment>
+    <comment xml:lang="ko">알집 압축 파일</comment>
+    <magic priority="60"><match type="string" offset="0" value="ALZ\001"/></magic>
+    <glob pattern="*.alz"/>
+  </mime-type>
+  <mime-type type="application/x-egg">
+    <comment>EGG archive</comment>
+    <comment xml:lang="ko">EGG 압축 파일</comment>
+    <magic priority="60"><match type="string" offset="0" value="EGGA"/></magic>
+    <glob pattern="*.egg"/>
+  </mime-type>
+</mime-info>

@@ -1,0 +1,21 @@
+.build/
+.swiftpm/
+dist/
+build-*/
+*.xcodeproj/
+xcuserdata/
+.DS_Store
+Package.resolved
+untitled-project/
+.worktrees/
+.mixdog/
+.vercel/
+.env
+.env.*
+
+# .NET (Apps/Windows)
+bin/
+obj/
+*.user
+.vs/
+TestResults/

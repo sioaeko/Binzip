@@ -1,0 +1,6 @@
+<Project>
+  <!-- One version for every platform: the VERSION file at the repository root. -->
+  <PropertyGroup>
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../VERSION').Trim())</Version>
+  </PropertyGroup>
+</Project>

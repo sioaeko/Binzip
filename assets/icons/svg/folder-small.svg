@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="title" data-primary="#F4B400" data-secondary="#F9DB87" data-dark-primary="#FFC433" data-dark-secondary="#FFDE8A">
+  <title id="title">Folder in file list</title>
+  <path fill="#F9DB87" d="M4 4 H9 Q10 4 10.5 5 L12 6.5 H20 Q22 6.5 22 8.5 V18.5 Q22 21 19.5 21 H4.5 Q2 21 2 18.5 V6 Q2 4 4 4 Z"/>
+  <path fill="#F4B400" d="M2 9 H22 V18.5 Q22 21 19.5 21 H4.5 Q2 21 2 18.5 Z"/>
+</svg>

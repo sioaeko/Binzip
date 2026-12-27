@@ -1,0 +1,25 @@
+[Desktop Entry]
+Type=Application
+Name=Binzip
+Name[ko]=빈집
+GenericName=Archive Manager
+GenericName[ko]=압축 프로그램
+Comment=Open, extract and create ZIP, 7Z, ALZ, EGG, TAR archives
+Comment[ko]=ZIP, 7Z, ALZ, EGG, TAR 압축 파일을 열고, 풀고, 만듭니다
+Exec=binzip-gtk %F
+Icon=io.github.binzip.Binzip
+Terminal=false
+Categories=Utility;Archiving;Compression;GTK;
+Keywords=zip;7z;alz;egg;tar;archive;extract;compress;압축;
+MimeType=application/zip;application/x-7z-compressed;application/vnd.rar;application/x-rar;application/x-rar-compressed;application/x-alz;application/x-egg;application/x-tar;application/x-compressed-tar;application/x-bzip-compressed-tar;application/x-xz-compressed-tar;application/gzip;application/x-bzip2;application/x-xz;application/x-lzma;application/java-archive;application/epub+zip;
+Actions=ExtractSmart;CompressZip;
+
+[Desktop Action ExtractSmart]
+Name=Extract Here (Smart)
+Name[ko]=여기에 풀기 (자동)
+Exec=binzip-gtk --extract-smart %F
+
+[Desktop Action CompressZip]
+Name=Compress to ZIP
+Name[ko]=ZIP으로 압축
+Exec=binzip-gtk --compress-zip %F

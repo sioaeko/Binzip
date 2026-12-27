@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="title" data-primary="#8E8E93" data-secondary="#CFCFD4" data-dark-primary="#98989D" data-dark-secondary="#D3D3D8">
+  <title id="title">Archive information</title>
+  <circle fill="#CFCFD4" cx="12" cy="12" r="10"/>
+  <path fill="#8E8E93" d="M12 2 C17.5 2 22 6.5 22 12 C22 17.5 17.5 22 12 22 C7 22 3 18.5 2 14 C5 17 10 16.5 12 13 C14 9.5 14 5.5 12 2 Z"/>
+  <circle fill="#FFFFFF" cx="12" cy="7.5" r="1.5"/>
+  <rect fill="#FFFFFF" x="10.5" y="10.5" width="3" height="7" rx="1"/>
+</svg>
