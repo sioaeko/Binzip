@@ -26,11 +26,11 @@ CLI_SLICES=()
 for arch in "${ARCHES[@]}"; do
   echo "==> Building Binzip $VERSION ($arch)"
   args=(-c release --triple "$arch-apple-macosx$MINIMUM")
-  swift build --package-path "$APPDIR" "${args[@]}" --product Binzip
+  swift build --package-path "$APPDIR" "${args[@]}" --product BinzipDesktop
   BIN="$(swift build --package-path "$APPDIR" "${args[@]}" --show-bin-path)"
   swift build --package-path "$ROOT" "${args[@]}" --product binzip
   CLIBIN="$(swift build --package-path "$ROOT" "${args[@]}" --show-bin-path)"
-  APP_SLICES+=("$BIN/Binzip")
+  APP_SLICES+=("$BIN/BinzipDesktop")
   CLI_SLICES+=("$CLIBIN/binzip")
 done
 

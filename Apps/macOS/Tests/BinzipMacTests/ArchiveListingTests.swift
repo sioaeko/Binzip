@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import XCTest
 import BinzipEngine
-@testable import Binzip
+@testable import BinzipDesktop
 
 final class ArchiveListingTests: XCTestCase {
     func testSortOrderMatchesFoundationIncludingTiesAndCompoundSorts() {

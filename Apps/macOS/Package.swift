@@ -7,16 +7,17 @@ let package = Package(
     defaultLocalization: "en",
     platforms: [.macOS(.v13)],
     dependencies: [.package(name: "Binzip", path: "../..")],
+    // Use a distinct target name on case-insensitive volumes shared with the binzip CLI.
     targets: [
         .executableTarget(
-            name: "Binzip",
+            name: "BinzipDesktop",
             dependencies: [.product(name: "BinzipEngine", package: "Binzip")],
             path: "Sources/Binzip",
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
         .testTarget(
             name: "BinzipMacTests",
-            dependencies: ["Binzip", .product(name: "BinzipEngine", package: "Binzip")],
+            dependencies: ["BinzipDesktop", .product(name: "BinzipEngine", package: "Binzip")],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
     ]
