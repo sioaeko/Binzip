@@ -9,6 +9,7 @@ import re
 import shutil
 import tempfile
 from urllib.parse import urlsplit
+from urllib.request import urlopen
 from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 
 SITE = Path(__file__).resolve().parent
@@ -19,6 +20,7 @@ SAMPLE = SITE / "assets/binzip-sample.zip"
 SAMPLE_SCRIPT = SITE / "assets/sample-local.js"
 PACKAGE = "Binzip-landing-0.2.0-r4.zip"
 REPOSITORY = "https://github.com/sioaeko/Binzip"
+PUBLIC_DOWNLOADS = "https://binzip-app.vercel.app/downloads/"
 
 
 def digest(path):
@@ -80,17 +82,31 @@ def make_sample_script():
     SAMPLE_SCRIPT.write_text(data, encoding="ascii", newline="\n")
 
 
-def resolve_releases(source):
+def fetch_release(name, expected):
+    DOWNLOADS.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=DOWNLOADS) as tmp:
+        partial = Path(tmp) / name
+        print(f"Downloading {name}", flush=True)
+        with urlopen(PUBLIC_DOWNLOADS + name, timeout=60) as response, partial.open("wb") as file:
+            shutil.copyfileobj(response, file)
+        require(digest(partial) == expected, f"Unexpected download checksum: {name}")
+        return partial.replace(DOWNLOADS / name)
+
+
+def resolve_releases(source, fetch=False):
     releases = {}
     for entry in RELEASES.read_text(encoding="ascii").splitlines():
         hash_value, name = entry.split("  ", 1)
         require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]+", name), "Invalid file name")
         require(re.fullmatch("[a-f0-9]{64}", hash_value) and name not in releases, name)
-        path = source / name
-        if not path.is_file():
-            path = DOWNLOADS / name
-        require(path.is_file() and digest(path) == hash_value, f"Missing or changed build: {name}")
-        releases[name] = path
+        for path in dict.fromkeys((source / name, DOWNLOADS / name)):
+            if path.is_file() and digest(path) == hash_value:
+                releases[name] = path
+                break
+        else:
+            if not fetch:
+                raise ValueError(f"Missing or changed build: {name}. Supply --source or use --fetch.")
+            releases[name] = fetch_release(name, hash_value)
     return releases
 
 
@@ -136,10 +152,10 @@ def page_html(base_url):
     return html.replace('<meta property="og:image" content="assets/share.png">', metadata)
 
 
-def build(source=DIST, out=DIST, base_url=None):
+def build(source=DIST, out=DIST, base_url=None, fetch=False):
     html = page_html(base_url)
     make_sample_script()
-    releases = resolve_releases(source)
+    releases = resolve_releases(source, fetch)
     files = validate_links(releases)
     DOWNLOADS.mkdir(exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
@@ -181,5 +197,7 @@ if __name__ == "__main__":
     parser.add_argument("--source", type=Path, default=DIST, help="Directory with Binzip release builds")
     parser.add_argument("--out", type=Path, default=DIST, help="Directory to place the website ZIP")
     parser.add_argument("--base-url", help="Public root for canonical and Open Graph metadata")
+    parser.add_argument("--fetch", action="store_true",
+                        help="Download missing releases from the Binzip site and verify their SHA-256")
     args = parser.parse_args()
-    build(args.source, args.out, args.base_url)
+    build(args.source, args.out, args.base_url, args.fetch)

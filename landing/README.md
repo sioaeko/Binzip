@@ -9,19 +9,20 @@
 배포 ZIP은 루트에 `index.html`이 있는 정적 사이트입니다. 전부 푼 뒤 그 파일을 열면 오프라인으로도 실행됩니다. 소스에서 다시 만들 때는 저장소 루트에서 Python 3.10 이상으로 다음 명령을 실행합니다.
 
 ```bash
-python landing/build.py
+python landing/build.py --fetch
 python landing/verify.py
 python landing/preview.py
 ```
 
 기본 미리보기 주소는 [127.0.0.1의 4183번 포트](http://127.0.0.1:4183/)입니다. 이 서버는 빌드된 ZIP 내부의 파일만 제공합니다. 종료는 Ctrl+C입니다. 서버 실행 중 Windows에서 ZIP을 교체하려면 먼저 미리보기를 종료하세요.
 
+- 새로 복제한 저장소에서는 `--fetch`로 빠진 파일만 공식 홈페이지에서 받습니다. 각 파일의 SHA-256이 저장소의 목록과 일치해야 미리보기 폴더에 저장합니다. 파일이 모두 있으면 옵션을 빼고 오프라인으로 빌드할 수 있습니다.
 - `build.py`는 `dist/`에서 `releases.sha256`에 고정된 7개 파일을 읽습니다. `--source`로 다른 디렉터리도 지정할 수 있습니다. 배포 ZIP에서 꺼낸 `downloads/`도 입력으로 쓸 수 있습니다.
 - 검사한 파일은 로컬 미리보기용 `landing/downloads/`로 복사됩니다. 설치 파일과 오프라인 전용 `assets/sample-local.js`는 빌드에서 생성되며 Git에서 제외됩니다.
 - 결과물은 `dist/Binzip-landing-0.2.0-r4.zip`입니다. `--out`으로 출력 폴더를 지정할 수 있습니다.
 - `verify.py`는 빌드한 ZIP을 루프백 주소에서 읽어 파일과 MIME 형식, 체크섬, 성능 수치, 공유 주소 설정을 검사합니다.
 - 공개 도메인이 있으면 빌드 시 `--base-url`에 사이트 루트 URL을 지정하세요. 하위 경로도 지원합니다. 이 옵션이 배포본의 표준 URL과 공유용 이미지의 절대 주소를 추가합니다. 원본 HTML은 그대로 유지됩니다.
-- 정적 호스팅에는 배포 ZIP의 내용만 올리세요. `.webp`는 `image/webp`, `.woff2`는 `font/woff2`로 제공하고 `downloads/`는 첨부 파일로 전달합니다. 가장 큰 개별 파일은 약 67.1 MB입니다.
+- 정적 호스팅에는 배포 ZIP의 내용만 올리세요. `.webp`는 `image/webp`, `.woff2`는 `font/woff2`로 제공하고 `downloads/`는 첨부 파일로 전달합니다. 가장 큰 개별 파일은 약 69.3 MB입니다.
 
 ## 편집용 ZIP과 동작 테스트
 
@@ -34,11 +35,11 @@ npm install --prefix landing/tests --no-save --no-package-lock --ignore-scripts 
 node --test landing/tests/landing.test.mjs
 ```
 
-운영체제 추천, 메뉴와 키보드 이동, 성능 수치, 애니메이션, 예제 ZIP의 HTTP 및 오프라인 동작을 검사합니다. 파일 저장은 브라우저가 넘겨주는 데이터의 해시까지 확인합니다. 실제 브라우저에서의 저장 위치와 레이아웃은 별도로 확인해야 합니다.
+운영체제 추천, GitHub 링크 세 곳, 메뉴와 키보드 이동, 성능 수치, 애니메이션, 예제 ZIP의 HTTP 및 오프라인 동작을 검사합니다. 파일 저장은 브라우저가 넘겨주는 데이터의 해시까지 확인합니다. 실제 브라우저에서의 저장 위치와 레이아웃은 별도로 확인해야 합니다.
 
 ## 배포 파일 교체
 
-현재 Windows 10 1809 이상 x64용 R4 설치 프로그램과 무설치 ZIP, macOS 13 이상 Universal R4 DMG와 빌드용 소스, Linux amd64 DEB와 Linux R2 소스, 검증 자료가 포함됩니다. Windows 설치 파일은 코드 서명 전입니다. Mac 앱은 임시 서명 상태이며 Apple 공증은 받지 않았습니다. Intel 실행 파일이 들어 있으며 실행 검증 환경은 Apple Silicon입니다. Linux 설치 파일은 R4 이전 빌드입니다.
+현재 Windows 10 1809 이상 x64용 R4 설치 프로그램과 무설치 ZIP, macOS 13 이상 Universal R4 DMG와 빌드용 소스, Linux amd64 R4 DEB와 빌드용 소스, 검증 자료가 포함됩니다. Windows 설치 파일은 코드 서명 전입니다. Mac 앱은 임시 서명 상태이며 Apple 공증은 받지 않았습니다. Intel 실행 파일이 들어 있으며 실행 검증 환경은 Apple Silicon입니다. Linux 패키지에는 Swift 런타임이 들어 있습니다.
 
 파일을 교체할 때는 `index.html`의 파일명과 크기, 플랫폼별 설명, `releases.sha256`을 함께 갱신하세요. `main.js`의 첫 다운로드 버튼은 아래쪽 다운로드 목록의 주소와 설명을 읽어 옵니다.
 

@@ -179,6 +179,18 @@ for (const [platform, ua, touch, os] of cases)
     }
   });
 
+test("Project links in navigation, downloads and footer", () => {
+  const b = boot({});
+  for (const section of [".menu", "#download", "footer"]) {
+    const links = b.all(section + ' a[href^="https://github.com/"]');
+    assert.equal(links.length, 1);
+    assert.equal(links[0].href, "https://github.com/sioaeko/Binzip");
+    assert.match(links[0].textContent, /GitHub/);
+    assert.equal(links[0].target, "_blank");
+    assert.ok(links[0].relList.contains("noopener"));
+  }
+});
+
 test("Navigation, focus, dismissal", () => {
   const b = boot({});
   const key = (target, k) =>
